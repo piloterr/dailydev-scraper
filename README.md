@@ -15,8 +15,8 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [daily.dev Post API](#dailydev-post-api) | `/v2/dailydev/post` | 1 | Fetch one public daily.dev post by URL, slug, or id. |
-| [daily.dev Search API](#dailydev-search-api) | `/v2/dailydev/search` | 1 | Search public daily.dev posts by keyword or by a tag, source, or squad URL. |
+| [daily.dev Post API](#dailydev-post-api) | `/v2/dailydev/post` | 100 | Fetch one public daily.dev post by URL, slug, or id. |
+| [daily.dev Search API](#dailydev-search-api) | `/v2/dailydev/search` | 100 | Search public daily.dev posts by keyword or by a tag, source, or squad URL. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Fetch one public daily.dev post by URL, slug, or id.
 
-`GET | POST https://api.piloterr.com/v2/dailydev/post` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/dailydev/post` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -210,7 +210,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Search public daily.dev posts by keyword or by a tag, source, or squad URL.
 
-`GET | POST https://api.piloterr.com/v2/dailydev/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/dailydev/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -393,7 +393,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/dailydev/post` **1**, `/v2/dailydev/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/dailydev/post` **100**, `/v2/dailydev/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the daily.dev API return?
 
