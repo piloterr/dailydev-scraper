@@ -14,7 +14,7 @@ public class PostExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://daily.dev/posts/it-s-not-just-you-next-js-is-getting-harder-to-use-g9eaukjmn");
+        String query = "query=" + enc("G9eaUKjmn");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/dailydev/post?" + query))

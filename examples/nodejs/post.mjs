@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node post.mjs
 
 const params = new URLSearchParams({
-  "query": "https://daily.dev/posts/it-s-not-just-you-next-js-is-getting-harder-to-use-g9eaukjmn",
+  "query": "G9eaUKjmn",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/dailydev/post?${params}`, {

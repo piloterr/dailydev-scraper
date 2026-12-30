@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://daily.dev/posts/it-s-not-just-you-next-js-is-getting-harder-to-use-g9eaukjmn")
+	params.Set("query", "G9eaUKjmn")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/dailydev/post?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))

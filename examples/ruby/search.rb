@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/dailydev/search")
-uri.query = URI.encode_www_form('query' => 'react')
+uri.query = URI.encode_www_form('query' => 'rust')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")

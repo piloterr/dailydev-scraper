@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php post.php
 
 $params = http_build_query([
-    'query' => 'https://daily.dev/posts/it-s-not-just-you-next-js-is-getting-harder-to-use-g9eaukjmn',
+    'query' => 'G9eaUKjmn',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/dailydev/post?' . $params);

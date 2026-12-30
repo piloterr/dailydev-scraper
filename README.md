@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="daily.dev Scraper API by Piloterr – scrape daily.dev data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dailydev-scraper"><img src="images/banner.png" alt="daily.dev Scraper API by Piloterr – scrape daily.dev data as JSON" width="100%"></a>
 </p>
 
 # daily.dev Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=dailydev-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr daily.dev Scraper API** lets you extract public data from daily.dev as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **daily.dev Post API** — Fetch one public daily.dev post by URL, slug, or id.
-- **daily.dev Search API** — Search public daily.dev posts by keyword or by a tag, source, or squad URL.
+- **daily.dev Post API** — Get a daily.dev post by URL, slug or id: title, summary, source, tags, upvotes, comment count, reading time and dates.
+- **daily.dev Search API** — List developer posts from a public daily.dev tag, source or squad feed, by keyword or URL: title, slug and post link.
 
 Use it for media monitoring, news aggregation, sentiment analysis, market intelligence or grounding LLM answers with fresh articles.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [daily.dev Post API](#dailydev-post-api) | `/v2/dailydev/post` | 100 | Fetch one public daily.dev post by URL, slug, or id. |
-| [daily.dev Search API](#dailydev-search-api) | `/v2/dailydev/search` | 100 | Search public daily.dev posts by keyword or by a tag, source, or squad URL. |
+| [daily.dev Post API](#dailydev-post-api) | `/v2/dailydev/post` | 100 | Get a daily.dev post by URL, slug or id |
+| [daily.dev Search API](#dailydev-search-api) | `/v2/dailydev/search` | 100 | List developer posts from a public daily.dev tag, source or squad feed, by keyword or URL |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=dailydev-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## daily.dev Post API
 
-Fetch one public daily.dev post by URL, slug, or id.
+Get a daily.dev post by URL, slug or id: title, summary, source, tags, upvotes, comment count, reading time and dates.
 
 `GET | POST https://api.piloterr.com/v2/dailydev/post` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Fetch one public daily.dev post by URL, slug, or id.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | A daily.dev post URL, slug, or id. |
+| `query` | string | ✅ | A daily.dev post URL, slug, or short id. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/dailydev/post",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://daily.dev/posts/it-s-not-just-you-next-js-is-getting-harder-to-use-g9eaukjmn",
+        "query": "G9eaUKjmn",
     },
     timeout=120,
 )
@@ -88,7 +88,7 @@ type DailyDevPost = {
   tags?: string[];
   image?: string;
   title?: string;
-  author?: unknown;
+  author?: Record<string, unknown>;
   domain?: string;
   source?: {
     id?: string;
@@ -112,7 +112,7 @@ type DailyDevPost = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://daily.dev/posts/it-s-not-just-you-next-js-is-getting-harder-to-use-g9eaukjmn",
+  "query": "G9eaUKjmn",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/dailydev/post?${params}`, {
@@ -133,7 +133,7 @@ POST https://api.piloterr.com/v2/dailydev/post
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://daily.dev/posts/it-s-not-just-you-next-js-is-getting-harder-to-use-g9eaukjmn"}
+{"query": "G9eaUKjmn"}
 ```
 </details>
 
@@ -180,35 +180,35 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `slug` | string |  |
-| `tags` | string[] |  |
-| `image` | string |  |
-| `title` | string |  |
-| `author` | null |  |
-| `domain` | string |  |
-| `source` | object |  |
+| `id` | string | Short id of the post. |
+| `url` | string | daily.dev URL of the post. |
+| `slug` | string | Slug used in the post URL. |
+| `tags` | string[] | Topic tags. |
+| `image` | string | Cover image URL, or null. |
+| `title` | string | Post title. |
+| `author` | object | name, username, url, image and reputation of the author, or null. |
+| `domain` | string | Domain of the original article, or null. |
+| `source` | object | id, name, url and source_type of the publication, or null. |
 | `source.id` | string |  |
 | `source.url` | string |  |
 | `source.name` | string |  |
 | `source.source_type` | string |  |
-| `content` | null |  |
-| `summary` | string |  |
-| `upvotes` | integer |  |
-| `language` | string |  |
-| `post_type` | string |  |
-| `read_time` | integer |  |
-| `updated_at` | string |  |
-| `description` | string |  |
-| `awards_count` | integer |  |
-| `outbound_url` | string |  |
-| `published_at` | string |  |
-| `reposts_count` | integer |  |
+| `content` | null | Plain text body of the post, or null. |
+| `summary` | string | Summary shown by daily.dev, or null. |
+| `upvotes` | integer | Number of upvotes. |
+| `language` | string | Language code, or null. |
+| `post_type` | string | Kind of post, such as article. |
+| `read_time` | integer | Reading time in minutes, or null. |
+| `updated_at` | string | Last update date, ISO 8601, or null. |
+| `description` | string | Short description of the article, or null. |
+| `awards_count` | integer | Number of awards, or null. |
+| `outbound_url` | string | daily.dev redirect to the original article, or null. |
+| `published_at` | string | Date the post was added to daily.dev, ISO 8601. |
+| `reposts_count` | integer | Number of reposts, or null. |
 
 ## daily.dev Search API
 
-Search public daily.dev posts by keyword or by a tag, source, or squad URL.
+List developer posts from a public daily.dev tag, source or squad feed, by keyword or URL: title, slug and post link.
 
 `GET | POST https://api.piloterr.com/v2/dailydev/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -216,7 +216,7 @@ Search public daily.dev posts by keyword or by a tag, source, or squad URL.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | A keyword or a daily.dev tag, source, or squad URL. |
+| `query` | string | ✅ | A keyword, or a daily.dev tag, source or squad URL. A keyword is read as the public tag feed of the same name. |
 
 ### Python example
 
@@ -229,7 +229,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/dailydev/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "react",
+        "query": "rust",
     },
     timeout=120,
 )
@@ -268,7 +268,7 @@ type DailyDevSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "react",
+  "query": "rust",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/dailydev/search?${params}`, {
@@ -289,7 +289,7 @@ POST https://api.piloterr.com/v2/dailydev/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "react"}
+{"query": "rust"}
 ```
 </details>
 
@@ -301,12 +301,27 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "id": "G9eaUKjmn",
-      "url": "https://daily.dev/posts/it-s-not-just-you-next-js-is-getting-harder-to-use-g9eaukjmn",
-      "slug": "it-s-not-just-you-next-js-is-getting-harder-to-use-g9eaukjmn",
+      "id": "FSygXZnd3",
+      "url": "https://daily.dev/posts/rust-day-3-variables-extended-fsygxznd3",
+      "slug": "rust-day-3-variables-extended-fsygxznd3",
       "tags": [],
       "image": null,
-      "title": "It’s not just you, Next.js is getting harder to use",
+      "title": "Rust Day 3: Variables extended",
+      "summary": null,
+      "upvotes": null,
+      "source_url": null,
+      "author_name": null,
+      "source_name": null,
+      "published_at": null,
+      "comments_count": null
+    },
+    {
+      "id": "fBqnO2eD2",
+      "url": "https://daily.dev/posts/experimenting-with-place-sets-fbqno2ed2",
+      "slug": "experimenting-with-place-sets-fbqno2ed2",
+      "tags": [],
+      "image": null,
+      "title": "Experimenting with Place Sets",
       "summary": null,
       "upvotes": null,
       "source_url": null,
@@ -319,7 +334,7 @@ Example response from the API reference, abridged — real values depend on the 
   "pagination": {
     "next": null,
     "page": 1,
-    "per_page": 1,
+    "per_page": 10,
     "total_pages": null,
     "total_results": null
   }
@@ -330,7 +345,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Posts of the feed: id, title, slug, url, summary, image, upvotes, comments_count, published_at, tags, author_name, source_name, source_url. |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].slug` | string |  |
@@ -344,7 +359,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].source_name` | null |  |
 | `results[].published_at` | null |  |
 | `results[].comments_count` | null |  |
-| `pagination` | object |  |
+| `pagination` | object | page (always 1), per_page (number of posts returned), total_results, total_pages and next (all null). |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -378,7 +393,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — daily.dev plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — daily.dev plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=dailydev-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -394,7 +409,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/dailydev/post` **100**, `/v2/dailydev/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/dailydev/post` **100**, `/v2/dailydev/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=dailydev-scraper) for plans.
 
 ### What data does the daily.dev API return?
 
@@ -433,20 +448,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=dailydev-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=dailydev-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dailydev-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dailydev-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>daily.dev is a trademark of its respective owner. This repository is not affiliated with or endorsed by daily.dev. Examples are released under the MIT license.</sub>
